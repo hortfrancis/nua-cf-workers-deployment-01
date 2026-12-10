@@ -80,7 +80,9 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 - In the browser-based code editor, create a new file: `index.html`.
   - This is a new, empty file.
 - Copy and paste this code into `index.html`: [**step-4/index.html**](step-4/index.html)
+  - Remember to save (CTRL + S / CMD + S)
 - Copy and replace all of the existing code in `worker.js` with this code: [**step-4/worker.js**](step-4/worker.js)
+  - Remember to save (CTRL + S / CMD + S)
 - Refresh the page in the preview panel (on the right).
   - You should now see your `index.html` content displayed in the preview panel!
 - Click "Deploy" (in the top-right corner of the editor) to deploy your changes.
@@ -96,8 +98,10 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 - Create a new file: `data.js`
   - This file will contain the data that your backend API will serve.
 - Copy and paste this code into `data.js`: [**step-5/data.js**](step-5/data.js)
+  - Remember to save (CTRL + S / CMD + S)
 - Copy and replace all of the existing code in `worker.js` with this code: [**step-5/worker.js**](step-5/worker.js)
-- In the preview panel, at the end of the URL, append `/api/swans` (and press Enter).
+  - Remember to save (CTRL + S / CMD + S)
+- In the preview panel, at the end of the URL, append `/api/swans` (and press ENTER).
   - You should now see the JSON data for swans displayed in the preview panel!
 - Click "Deploy" (in the top-right corner of the editor) to deploy your changes.
   - After deploying, visit the deployment URL with `/api/swans` appended (and refresh the page) to see your JSON data live! 🎉
@@ -112,3 +116,20 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > Using the path pattern `/api/<endpoint>`, is a common convention for structuring API endpoints.
 > In this instance, 'swans' are a 'resource' that the API exposes, and it is very clear that the endpoint is for retrieving information about swans.
 > This approach is commonly referred to as a ['REST' API](https://cloud.google.com/discover/what-is-rest-api?hl=en) design pattern.
+
+## 6. Fetch & display the data from the backend API
+
+- Copy and replace all of the existing code in `index.html` with this code: [**step-6/index.html**](step-6/index.html)
+  - Remember to save (CTRL + S / CMD + S)
+- In the preview panel, remove the `/api/swans` path from the URL (and press ENTER).
+  - You should now see the returned webpage with the list of swans displayed, with their names, locations, and temperaments.
+- Click "Deploy" (in the top-right corner of the editor) to deploy your changes.
+  - After deploying, visit the deployment URL to see the swan registry live! 🦢
+
+> [!NOTE]
+> The webpage now dynamically fetches the swan data from your backend API and displays it in the list.
+> Any changes to the data in `data.js` will be reflected on the webpage after refreshing.
+>
+> The webpage has a `<script>` tag added that fetches the swan data from the backend API and dynamically updates the HTML rendered by the browser to display the list of swans.
+>
+> The emojis are _not_ returned by the backend API; the frontend has its own rules about how to display them alongside the swan data.

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Norwich Swan Registry | NUA Workshop</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      display: grid;
+      place-items: center;
+      background-color: #ffed00;
+      color: #171717;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      background-color: white;
+      max-width: 480px;
+      padding: 32px;
+    }
+
+    .university {
+      font-size: 28px;
+      font-weight: bold;
+      line-height: 1;
+      letter-spacing: -1px;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: 26px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    p,
+    li {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      padding: 6px 0;
+    }
+
+    footer {
+      border-top: 1px solid #dddddd;
+      margin-top: 24px;
+      padding-top: 16px;
+      font-size: 12px;
+    }
+  </style>
+
+  <script type="module">
+    const temperamentEmojis = {
+      hostile: '😡',
+      friendly: '😊',
+      suspicious: '🤨',
+      indifferent: '😐'
+    };
+
+    async function loadSwans() {
+      const response = await fetch('/api/swans');
+      const swans = await response.json();
+
+      const list = document.getElementById('swan-list');
+
+      swans.forEach(swan => {
+        const item = document.createElement('li');
+
+        const emoji = temperamentEmojis[swan.temperament] || '❓';
+
+        item.textContent = `${emoji} ${swan.name} — ${swan.location} (${swan.temperament})`;
+
+        list.appendChild(item);
+      });
+    }
+
+    loadSwans();
+  </script>
+</head>
+
+<body>
+  <main>
+    <div class="university">
+      Norwich<br>
+      University of<br>
+      the Arts.
+    </div>
+
+    <h1>The Norwich Swan Registry</h1>
+
+    <p>
+      Know your local swans. Assess the threat.
+      Plan your journey accordingly.
+    </p>
+
+    <h2>Registered swans</h2>
+
+    <ul id="swan-list"></ul>
+
+    <p>
+      The swan data displayed above is retrieved
+      from our very own API, running on Cloudflare Workers.
+    </p>
+
+    <footer>
+      Made in Norwich. Hosted in the cloud. 🦢
+    </footer>
+  </main>
+</body>
+
+</html>
