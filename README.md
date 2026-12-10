@@ -133,3 +133,22 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > The webpage has a `<script>` tag added that fetches the swan data from the backend API and dynamically updates the HTML rendered by the browser to display the list of swans.
 >
 > The emojis are _not_ returned by the backend API; the frontend has its own rules about how to display them alongside the swan data.
+
+## 7. Have a play! 😀
+
+Make the project your own! Try adding more swans, changing their attributes, or even adding new API endpoints and frontend features.
+
+### Some ideas
+
+- Change the content of the webpage
+- Change the data being served
+- Add new API endpoints
+- Modify the frontend to display additional swan attributes
+- Experiment with different ways of presenting the swan data on the webpage
+
+#### More advanced
+
+- Turn the Worker into a [Git repo](https://en.wikipedia.org/wiki/Git), and edit it on your local machine (your laptop), using [Visual Studio Code](https://code.visualstudio.com/) (or another code editor).
+- Set up a [React](https://react.dev/) SPA (['single-page application'](https://en.wikipedia.org/wiki/Single-page_application)) and deploy to the same Worker
+- Create a [D1](https://developers.cloudflare.com/d1/) [SQLite](https://en.wikipedia.org/wiki/SQLite) database
+- Create an [R2](https://www.cloudflare.com/products/r2/) bucket for cloud file storage
