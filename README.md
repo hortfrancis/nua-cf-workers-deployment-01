@@ -90,3 +90,25 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > Your Worker is now importing the `index.html` file and serving it as the response to incoming web requests.
 >
 > You have essentially created your own (extremely lightweight) web server! 😀
+
+## 5. Create a backend API
+
+- Create a new file: `data.js`
+  - This file will contain the data that your backend API will serve.
+- Copy and paste this code into `data.js`: [**step-5/data.js**](step-5/data.js)
+- Copy and replace all of the existing code in `worker.js` with this code: [**step-5/worker.js**](step-5/worker.js)
+- In the preview panel, at the end of the URL, append `/api/swans` (and press Enter).
+  - You should now see the JSON data for swans displayed in the preview panel!
+- Click "Deploy" (in the top-right corner of the editor) to deploy your changes.
+  - After deploying, visit the deployment URL with `/api/swans` appended (and refresh the page) to see your JSON data live! 🎉
+
+> [!NOTE]
+> Your Worker can now serve both a webpage _and_ structured data, in one deployment.
+>
+> The Worker checks the 'path' at the end of the URL to determine whether to serve the static HTML content or the dynamic JSON data.
+>
+> If we wanted to, we could add many more API endpoints to serve different types of data, or additional static HTML pages.
+>
+> Using the path pattern `/api/<endpoint>`, is a common convention for structuring API endpoints.
+> In this instance, 'swans' are a 'resource' that the API exposes, and it is very clear that the endpoint is for retrieving information about swans.
+> This approach is commonly referred to as a ['REST' API](https://cloud.google.com/discover/what-is-rest-api?hl=en) design pattern.
