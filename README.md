@@ -35,3 +35,42 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > This is a nice way to verify that your software environment is set up correctly, before you start building more complex applications.
 >
 > More info: [Hello, world - Wikipedia](https://en.wikipedia.org/wiki/Hello,_world)
+
+## 3. Edit your deployed Worker
+
+- In the dashboard page for your Worker, click "</> Edit code"
+  - You will see the [browser-based code editor](https://blog.cloudflare.com/improved-quick-edit/):
+    - On the left is the file explorer, where you can view the actual code your worker is using.
+    - On the right is a preview of what the Worker will output in the browser.
+      - This is not the _deployed_ Worker! It is a preview, _before_ you deploy any changes.
+- We are going to change what the Worker returns when a web request is made to it.
+  - Delete the contents of `worker.js`, and replace it with the following code:
+
+    ```javascript
+    export default {
+      async fetch(request, env, ctx) {
+        // You can view your logs in the Observability dashboard
+        console.info({ message: "Worker received a request!" });
+        return new Response("Hello NUA!");
+      },
+    };
+    ```
+
+    - Save the changes in the editor (CTRL + S or CMD + S)
+    - Refresh the page in the preview panel (on the right)
+      - You should now see "Hello NUA!" displayed in the preview panel!
+
+- We need to redeploy the Worker to make these change live:
+  - Click "Deploy" (in the top-right corner of the editor)
+- After deploying, visit the deployment URL (and refresh the page) to see your changes live! 🎉
+
+> [!NOTE]  
+> When you enter the deployment [URL](https://en.wikipedia.org/wiki/URL) for your Worker in the web browser's address bar,
+> the browser makes an [HTTP](https://en.wikipedia.org/wiki/HTTP) GET request.
+>
+> After the URL is resolved by the Internet's [DNS](https://en.wikipedia.org/wiki/Domain_Name_System) system,
+> Cloudflare receives the HTTP request and routes it to your deployed Worker.
+>
+> Then, the Worker executes whatever code you have deployed, and (presumably) returns an HTTP response to the browser.
+> The browser will attempt to render the HTTP response returned by the Worker -- either as a webpage (if HTML),
+> or as raw data (if some other content type).
