@@ -74,3 +74,19 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > Then, the Worker executes whatever code you have deployed, and (presumably) returns an HTTP response to the browser.
 > The browser will attempt to render the HTTP response returned by the Worker -- either as a webpage (if HTML),
 > or as raw data (if some other content type).
+
+## 4. Serve a webpage from your Worker
+
+- In the browser-based code editor, create a new file: `index.html`.
+  - This is a new, empty file.
+- Copy and paste this code into `index.html`: [**step-4/index.html**](step-4/index.html)
+- Copy and replace all of the existing code in `worker.js` with this code: [**step-4/worker.js**](step-4/worker.js)
+- Refresh the page in the preview panel (on the right).
+  - You should now see your `index.html` content displayed in the preview panel!
+- Click "Deploy" (in the top-right corner of the editor) to deploy your changes.
+  - After deploying, visit the deployment URL (and refresh the page) to see your `index.html` content live! 🎉
+
+> [!NOTE]  
+> Your Worker is now importing the `index.html` file and serving it as the response to incoming web requests.
+>
+> You have essentially created your own (extremely lightweight) web server! 😀
