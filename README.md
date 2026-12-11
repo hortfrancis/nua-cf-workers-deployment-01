@@ -1,5 +1,15 @@
 # Cloudflare Workers Deployment Workshop (01)
 
+In this workshop, we will learn how to deploy and edit a [Cloudflare Worker](https://www.cloudflare.com/products/workers/).
+
+This is a very simple ['full-stack'](https://en.wikipedia.org/wiki/Front_end_and_back_end) web application, with a frontend web user interface and a backend [API](https://en.wikipedia.org/wiki/API) that serves data, which the frontend then displays to the user.
+
+An example of this project (all steps completed) can be found at [nua-cf-workers-deployment-example-01.alex-hortfrancis.workers.dev](https://nua-cf-workers-deployment-example-01.alex-hortfrancis.workers.dev/)
+
+## Prerequisites
+
+- Only a web browser! (No local environment setup required)
+
 ## 1. Create a Cloudflare account
 
 This is _your_ account! You can use it for other projects and general fun stuff 🙂
