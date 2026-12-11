@@ -18,11 +18,11 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 ## 2. Create your first Worker
 
 - Open the Cloudflare dashboard: [**dash.cloudflare.com**](https://dash.cloudflare.com/)
-  - Go to "Build" > "Compute" > "Workers & Pages"
-  - Click "＋ Create application"
+  - Go to "Build" > "Compute" > "Workers & Pages" (side menu, left of screen)
+  - Click "＋ Create application" (top-right of screen)
   - Select "🌐 Start with Hello World!"
   - You can rename the Worker if you want.
-  - Click "Deploy"
+  - Click "Deploy" (bottom-right of screen)
 - Click the link for the deployment URL in the dashboard page for your new Worker.
   - This will be `<worker>.<username>.workers.dev`
     - For example: `hello-world.mr-blob.workers.dev`
@@ -36,9 +36,11 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 >
 > More info: [Hello, world - Wikipedia](https://en.wikipedia.org/wiki/Hello,_world)
 
+![Worker serves "Hello, World!" in the browser](images/2-worker-serves-hello-world.png)
+
 ## 3. Edit your deployed Worker
 
-- In the dashboard page for your Worker, click "</> Edit code"
+- In the dashboard page for your Worker, click "</> Edit code" (top-right of screen)
   - You will see the [browser-based code editor](https://blog.cloudflare.com/improved-quick-edit/):
     - On the left is the file explorer, where you can view the actual code your worker is using.
     - On the right is a preview of what the Worker will output in the browser.
@@ -75,9 +77,11 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > The browser will attempt to render the HTTP response returned by the Worker -- either as a webpage (if HTML),
 > or as raw data (if some other content type).
 
+![Worker serves "Hello NUA!" in the browser](images/3-worker-serves-hello-nua.png)
+
 ## 4. Serve a webpage from your Worker
 
-- In the browser-based code editor, create a new file: `index.html`.
+- In the browser-based code editor, open the file explorer menu (top-left of the editor), and create a new file: `index.html`
   - This is a new, empty file.
 - Copy and paste this code into `index.html`: [**step-4/index.html**](step-4/index.html)
   - Remember to save (CTRL + S / CMD + S)
@@ -92,6 +96,8 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > Your Worker is now importing the `index.html` file and serving it as the response to incoming web requests.
 >
 > You have essentially created your own (extremely lightweight) web server! 😀
+
+![Worker serves HTML page in the browser](images/4-worker-serves-html-page.png)
 
 ## 5. Create a backend API
 
@@ -117,6 +123,8 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > In this instance, 'swans' are a 'resource' that the API exposes, and it is very clear that the endpoint is for retrieving information about swans.
 > This approach is commonly referred to as a ['REST' API](https://cloud.google.com/discover/what-is-rest-api?hl=en) design pattern.
 
+![Worker serves API data in the browser](images/5-worker-serves-api-data.png)
+
 ## 6. Fetch & display the data from the backend API
 
 - Copy and replace all of the existing code in `index.html` with this code: [**step-6/index.html**](step-6/index.html)
@@ -133,6 +141,8 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > The webpage has a `<script>` tag added that fetches the swan data from the backend API and dynamically updates the HTML rendered by the browser to display the list of swans.
 >
 > The emojis are _not_ returned by the backend API; the frontend has its own rules about how to display them alongside the swan data.
+
+![Worker serves webpage with fetched API data in the browser](images/6-worker-serves-fetched-api-data.png)
 
 ## 7. Have a play! 😀
 
