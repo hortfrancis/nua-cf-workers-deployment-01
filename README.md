@@ -12,6 +12,13 @@ An example of this project (all steps completed) can be found at [nua-cf-workers
 
 - Only a web browser! (No local environment setup required)
 
+## A (bad) joke
+
+> What do software engineers and zookeepers have in common?
+>
+> They are both reassured by a restful apey eye.
+> 🐒
+
 ## 1. Create a Cloudflare account
 
 This is _your_ account! You can use it for other projects and general fun stuff 🙂.
