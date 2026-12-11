@@ -14,7 +14,7 @@ An example of this project (all steps completed) can be found at [nua-cf-workers
 
 ## 1. Create a Cloudflare account
 
-This is _your_ account! You can use it for other projects and general fun stuff 🙂
+This is _your_ account! You can use it for other projects and general fun stuff 🙂.
 
 - Go to [**dash.cloudflare.com/sign-up**](https://dash.cloudflare.com/sign-up)
   - Use your personal email (so you can keep using this account after your course ends)
@@ -28,6 +28,12 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 > - Use [multi-factor authentication (MFA)](https://en.wikipedia.org/wiki/Multi-factor_authentication) to make your accounts more secure.
 
 ## 2. Create your first Worker
+
+We will create and deploy our first Cloudflare Worker, using a template.
+
+Once this is done, you will have your own (very simple) web application running in the cloud, available at a public URL.
+
+This means you can share the link with anyone, and they will be able to see and use your application! 🙌
 
 - Open the Cloudflare dashboard: [**dash.cloudflare.com**](https://dash.cloudflare.com/)
   - Go to "Build" > "Compute" > "Workers & Pages" (side menu, left of screen)
@@ -51,6 +57,10 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 ![Worker serves "Hello, World!" in the browser](images/2-worker-serves-hello-world.png)
 
 ## 3. Edit your deployed Worker
+
+We have our Worker deployed, but currently it is only returning the default template response ("Hello, World!").
+
+We will now learn how to edit the code the Worker runs. We can write whatever code we want here: the Worker is totally customisable 🦾
 
 - In the dashboard page for your Worker, click "</> Edit code" (top-right of screen)
   - You will see the [browser-based code editor](https://blog.cloudflare.com/improved-quick-edit/):
@@ -93,6 +103,12 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 
 ## 4. Serve a webpage from your Worker
 
+Our Worker returns something different to the default template, but the browser currently only displays raw text.
+
+We can serve an HTML page, with custom content (text) and styling (fonts, colours, layout, etc).
+
+This means we could use our Worker as (free) hosting for our own website, if we want to! 😮
+
 - In the browser-based code editor, open the file explorer menu (top-left of the editor), and create a new file: `index.html`
   - This is a new, empty file.
 - Copy and paste this code into `index.html`: [**step-4/index.html**](step-4/index.html)
@@ -112,6 +128,12 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 ![Worker serves HTML page in the browser](images/4-worker-serves-html-page.png)
 
 ## 5. Create a backend API
+
+The Worker serves a custom webpage. However, the content of that webpage is ['static'](https://en.wikipedia.org/wiki/Static_web_page) (meaning it does not change unless you update the HTML file manually).
+
+We can improve this by creating a [backend API](https://www.mindstudio.ai/blog/what-is-a-backend-explained), which serves data, 'dynamically'.
+
+The simplest version of this is a file with the data hardcoded. However, we could also connect this backend API to a database.
 
 - Create a new file: `data.js`
   - This file will contain the data that your backend API will serve.
@@ -139,6 +161,12 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 
 ## 6. Fetch & display the data from the backend API
 
+We have our backend API. We can fetch the data and view it in the browser.
+
+But we want to display the data in a user-friendly way on the webpage, rather than just viewing the raw [JSON](https://en.wikipedia.org/wiki/JSON) in the browser.
+
+We can tell the browser to fetch the data from our own backend API once the webpage has loaded. Then we can display the data in any way we want, using [JavaScript](https://en.wikipedia.org/wiki/JavaScript) to manipulate the HTML elements on the page 🧠.
+
 - Copy and replace all of the existing code in `index.html` with this code: [**step-6/index.html**](step-6/index.html)
   - Remember to save (CTRL + S / CMD + S)
 - In the preview panel, remove the `/api/swans` path from the URL (and press ENTER).
@@ -159,6 +187,8 @@ This is _your_ account! You can use it for other projects and general fun stuff 
 ## 7. Have a play! 😀
 
 Make the project your own! Try adding more swans, changing their attributes, or even adding new API endpoints and frontend features.
+
+You can use Cloudflare Workers to create much more complicated full-stack web applications, if you so wish! 🐦‍⬛
 
 ### Some ideas
 
