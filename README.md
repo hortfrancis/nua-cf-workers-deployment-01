@@ -6,6 +6,8 @@ This is a very simple ['full-stack'](https://en.wikipedia.org/wiki/Front_end_and
 
 An example of this project (all steps completed) can be found at [nua-cf-workers-deployment-example-01.alex-hortfrancis.workers.dev](https://nua-cf-workers-deployment-example-01.alex-hortfrancis.workers.dev/)
 
+![Using the browser-based code editor to edit the Worker in the Cloudflare dashboard](images/0-web-editor.png)
+
 ## Prerequisites
 
 - Only a web browser! (No local environment setup required)
