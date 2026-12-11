@@ -56,6 +56,23 @@ This means you can share the link with anyone, and they will be able to see and 
 
 ![Worker serves "Hello, World!" in the browser](images/2-worker-serves-hello-world.png)
 
+```mermaid
+flowchart LR
+    U(("User"))
+
+    subgraph Browser["Web browser"]
+        B["Hello, World!"]
+    end
+
+    subgraph Cloudflare["Cloudflare"]
+        W["Cloudflare Worker"]
+    end
+
+    U -->|Visits URL| B
+    B -->|HTTP request| W
+    W -->|HTTP response| B
+```
+
 ## 3. Edit your deployed Worker
 
 We have our Worker deployed, but currently it is only returning the default template response ("Hello, World!").
